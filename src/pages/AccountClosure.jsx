@@ -1,0 +1,14 @@
+import React,{useState,useEffect} from 'react';
+import {f} from '../utils/format.js';
+import {h} from '../utils/h.js';
+import {Num} from '../components/common/Num.jsx';
+import {Stat} from '../components/cards/Stat.jsx';
+import {Sec} from '../components/layout/Sec.jsx';
+import {Head} from '../components/layout/PageHead.jsx';
+
+export const Closure=()=>{const[got,sG]=useState(30),[pen,sP]=useState(12.5),[inc,sI]=useState(false);const used=Math.min(50,got+(inc?pen:0)),left=50-used;
+return h`<div><${Head} t="Account closure" s="The 2X rule: a $25 account has a $50 cumulative qualifying payout limit."/><${Sec}><div class="g g3"><${Stat} l="Account price" v="$25"/><${Stat} l="Maximum qualifying payout" v="$50"/><${Stat} l="After closure" v="Closed" s="No further income generation; eligible balance can be withdrawn"/></div>
+<div class="mainaside eq" style=${{marginTop:24}}><div class="card"><h3>Illustrative calculator</h3><div class="g g2"><${Num} l="Qualifying payouts received ($)" v=${got} step="0.5" set=${sG}/><${Num} l="Pending withdrawals ($)" v=${pen} step="0.5" set=${sP}/></div><label style=${{display:'flex',gap:8,margin:'14px 0'}}><input type="checkbox" style=${{width:'auto'}} checked=${inc} onChange=${e=>sI(e.target.checked)}/>Count pending withdrawals toward the cap (unconfirmed rule)</label><div class="meter"><i style=${{width:used*2+'%'}}/></div><p class="sm" style=${{marginTop:8}}>${f(used)} of $50.00 used · Remaining ${f(left)} · ${left<=0?'Account would close automatically':'Account stays active'}</p></div>
+<div class="card"><h3>Closure rules (proposed)</h3><ul>${['Every $25 account has a maximum wallet payout limit of $50 (2X the account amount).','At a cumulative $50 in qualifying payouts, the account closes automatically.','The account is then dismissed from further income generation.','You can withdraw your eligible wallet balance under the withdrawal rules.'].map(x=>h`<li key=${x}>${x}</li>`)}</ul></div></div></${Sec}>
+<${Sec} alt=${1} t="Account lifecycle"><div class="g g3">${['Active: credits and commissions are paid','Approaching $50 in cumulative qualifying payouts','Closed automatically at $50'].map((x,i)=>h`<div class="card step" key=${x}><b>${i+1}</b><div>${x}</div></div>`)}</div></${Sec}>
+<${Sec}><div class="g g3">${[['Automatic closure','The account closes once it receives a cumulative $50 in qualifying payouts.'],['No further income','A closed account is dismissed from income generation.'],['Your balance','Eligible wallet balance can still be withdrawn under the withdrawal rules.']].map(([a,b],i)=>h`<div class="card h" key=${a}><span class="ico">0${i+1}</span><h3>${a}</h3><p class="sm">${b}</p></div>`)}</div><div class="note" style=${{marginTop:24,marginBottom:0}}>To be confirmed: which payouts count toward $50, and whether pending withdrawals count.</div></${Sec}></div>`};

@@ -1,0 +1,14 @@
+import React,{useState,useEffect} from 'react';
+import {f} from '../utils/format.js';
+import {h} from '../utils/h.js';
+import {Num} from '../components/common/Num.jsx';
+import {Stat} from '../components/cards/Stat.jsx';
+import {Sec} from '../components/layout/Sec.jsx';
+import {Head} from '../components/layout/PageHead.jsx';
+
+export const Earn=()=>{const[a,sa]=useState(1),[r,sr]=useState(3),[rt,sRt]=useState(10),[d,sd]=useState(33),[dl,sdl]=useState(2);
+return h`<div><${Head} t="Earnings overview" s="Illustrative calculators. Each source is shown separately; nothing here is a guaranteed or automatic payout."/>
+<${Sec} t="Calculator inputs"><div class="card"><div class="g g5" style=${{gap:18}}><${Num} l="Accounts" v=${a} set=${sa}/><${Num} l="Qualifying referrals" v=${r} set=${sr}/><label class="fl">Commission rate<select value=${rt} onChange=${e=>sRt(+e.target.value)}><option value="10">10% normal</option><option value="20">20% special</option></select></label><${Num} l="Scheduled credit days" v=${d} max=${33} set=${x=>sd(Math.min(33,x))}/><${Num} l="Level 1 downline accounts" v=${dl} set=${sdl}/></div></div>
+<div class="g g3" style=${{marginTop:24}}>${[['Account purchase cost',f(a*25),'Cost, not income'],['Scheduled daily credits',f(a*.75*d),`${a} × $0.75 × ${d} days`],['Referral commissions',f(r*25*rt/100),`${r} × $25 × ${rt}%`],['Level 1 credits',f(dl*.075*d),`${dl} × $0.075 × ${d} days`],['Payout cap',f(a*50),'Maximum qualifying payout'],['Fees','Not defined','To be confirmed']].map(([x,y,z])=>h`<${Stat} key=${x} l=${x} v=${y} s=${z}/>`)}</div></${Sec}>
+<${Sec} alt=${1} t="Where income comes from"><div class="g g3">${[['Direct referral commission','10% normal or 20% special on each $25 account bought through your Referral ID.'],['Scheduled daily credits','$0.75 per day for 33 days, $24.75 in total.'],['Level income','A share of the daily credit of qualifying downline accounts, over 10 levels.']].map(([a,b],i)=>h`<div class="card h" key=${a}><span class="ico">0${i+1}</span><h3>${a}</h3><p class="sm">${b}</p></div>`)}</div></${Sec}>
+<${Sec} t="Complete example: one $25 account"><div class="mainaside"><div class="tw"><table><tbody>${[['Account cost','$25.00'],['Direct referral commission (if applicable)','$2.50'],['Daily income for 33 days','$24.75'],['Additional level income','Depends on downline'],['Withdrawal threshold','$12.50'],['Account closure limit','$50.00']].map(([a,b])=>h`<tr key=${a}><td>${a}</td><td><b>${b}</b></td></tr>`)}</tbody></table></div><div class="feat" style=${{borderRadius:'26px 26px 70px 26px'}}><div class="sm">Important</div><h3 style=${{color:'var(--on)',marginTop:8}}>Lines are not added together</h3><p>These lines are deliberately not added together. Eligibility, fees and the payout cap decide what is actually paid.</p></div></div></${Sec}></div>`};

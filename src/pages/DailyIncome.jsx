@@ -1,0 +1,12 @@
+import React,{useState,useEffect} from 'react';
+import {f} from '../utils/format.js';
+import {h} from '../utils/h.js';
+import {Sec} from '../components/layout/Sec.jsx';
+import {Head} from '../components/layout/PageHead.jsx';
+import {Chart} from '../components/charts/CumulativeChart.jsx';
+
+export const Daily=()=>{const[d,setD]=useState(10);return h`<div><${Head} t="Daily income" s="A scheduled $0.75 wallet credit for 33 days. Scheduled amounts are not guaranteed returns."/>
+<${Sec}><div class="split"><div class="feat"><div class="sm">Scheduled daily credit</div><div class="fbig">$0.75</div><p>× 33 days = $24.75 total scheduled account income, credited to the account wallet.</p></div><div class="rows">${[['Daily income','$0.75'],['Duration','33 days'],['One week','$5.25'],['Total scheduled daily income','$24.75']].map(([a,b])=>h`<div class="row" key=${a}><span>${a}</span><b>${b}</b></div>`)}<div style=${{paddingTop:16}}><span class="tag wait">Conditions to be confirmed</span> <span class="sm">Every active $25 account generates the credit.</span></div></div></div></${Sec}>
+<${Sec} alt=${1} t="Cumulative scheduled credit"><div class="mainaside"><div class="card"><${Chart} day=${d}/><label class="fl">Day ${d}: ${f(.75*d)} scheduled so far<input type="range" min="1" max="33" value=${d} onChange=${e=>setD(+e.target.value)} onInput=${e=>setD(+e.target.value)}/></label></div><div class="stk"><div class="card"><div class="sm">Scheduled so far</div><div class="big">${f(.75*d)}</div><p class="sm" style=${{margin:'6px 0 0'}}>Day ${d} of 33</p></div><div class="card"><div class="sm">Still to come</div><div class="big">${f(.75*(33-d))}</div><p class="sm" style=${{margin:'6px 0 0'}}>${33-d} days remaining</p></div></div></div></${Sec}>
+<${Sec} t="33-day timeline"><div class="card"><div class="days">${[...Array(33)].map((_,i)=>h`<div key=${i} class=${i<d?'on':''}><b>${i+1}</b>${f(.75*(i+1))}</div>`)}</div></div></${Sec}>
+<${Sec} alt=${1}><div class="g g3">${[['Activation','Credits run for every active $25 account.'],['Wallet credit','$0.75 is credited to the account wallet each day.'],['Schedule','$0.75 × 33 days = $24.75. One week is $5.25.']].map(([a,b],i)=>h`<div class="card h" key=${a}><span class="ico">0${i+1}</span><h3>${a}</h3><p class="sm">${b}</p></div>`)}</div><div class="note" style=${{marginTop:24,marginBottom:0}}>Credits are for active accounts. Whether the schedule is conditional, and whether it stops at closure, is still to be confirmed.</div></${Sec}></div>`};
