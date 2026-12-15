@@ -266,3 +266,5 @@ header nav a:focus:not(:focus-visible){outline:none}
  .tl:before{left:22px}
 }
 @media(max-width:380px){.nbr .btn{display:none}.logo{font-size:1.05rem}.w{padding:0 14px}.g3,.g4{grid-template-columns:minmax(0,1fr)}.btn{padding:10px 14px}}
+.w.hero,.w.ph,.w.nb{padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px)}
+@media(max-width:380px){.w.hero,.w.ph,.w.nb{padding-left:14px;padding-right:14px}}
